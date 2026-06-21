@@ -1,1 +1,254 @@
-placeholder
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light only">
+<title>Privacy Policy — ESPO Writing</title>
+<meta name="description" content="ESPO Writing collects nothing. No accounts, no tracking, no analytics, no ads. Your child's practice stays on their device.">
+<style>
+  :root{
+    /* Warm classroom palette — Ruling 006 brand hues (clay, pencil) + functional cream/green UI tones. No red, ever. No third-party calls. */
+    --cream:#f4eede;       /* page ground (warm cream) */
+    --chalk:#fbf8f1;       /* card ground */
+    --sage:#8a9a7b;        /* functional UI green — borders, lines, checks */
+    --deep-sage:#5f6e52;   /* functional deep green — headings */
+    --pale-sage:#c5d2b5;   /* Reading brand pale sage (accent) */
+    --pencil:#8a7259;      /* Writing pencil (brand) */
+    --deep-brown:#5e4b38;  /* body text */
+    --clay:#c8794f;        /* brand clay */
+
+    --body:'Figtree',system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+    --hand:'Caveat','Bradley Hand','Snell Roundhand','Brush Script MT',cursive;
+
+    --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:72px;
+    --maxw:680px;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto} *{animation:none!important;transition:none!important}}
+
+  body{
+    font-family:var(--body);
+    color:var(--deep-brown);
+    background:var(--cream);
+    line-height:1.65;
+    font-size:17px;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--s5)}
+
+  /* ── Ruled-paper header band ── */
+  header{
+    background:var(--chalk);
+    border-bottom:2px solid var(--sage);
+    padding:var(--s8) 0 var(--s7);
+    position:relative;
+  }
+  /* faint practice-paper baseline under the header */
+  header::after{
+    content:"";
+    position:absolute;
+    left:0;right:0;bottom:0;height:1px;
+    background:repeating-linear-gradient(90deg,var(--sage) 0 18px,transparent 18px 32px);
+    opacity:.45;
+  }
+  .eyebrow{
+    font-family:var(--hand);
+    font-size:24px;
+    color:var(--clay);
+    margin-bottom:var(--s2);
+    transform:rotate(-1.5deg);
+    display:inline-block;
+  }
+  header h1{
+    font-size:clamp(30px,6vw,42px);
+    font-weight:700;
+    color:var(--deep-brown);
+    letter-spacing:-.02em;
+    line-height:1.1;
+  }
+  .dates{
+    margin-top:var(--s4);
+    font-size:14px;
+    color:var(--pencil);
+  }
+  .dates span{display:inline-block;margin-right:var(--s5)}
+
+  /* ── The short version: the one card that stands out ── */
+  .tldr{
+    margin:var(--s8) 0 var(--s7);
+    background:var(--chalk);
+    border:1.5px solid var(--sage);
+    border-left:5px solid var(--clay);
+    border-radius:10px;
+    padding:var(--s6) var(--s6);
+  }
+  .tldr h2{
+    font-size:13px;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:.08em;
+    color:var(--deep-sage);
+    margin-bottom:var(--s3);
+  }
+  .tldr p{font-size:19px;line-height:1.6;color:var(--deep-brown)}
+  .tldr p + p{margin-top:var(--s3);font-size:16px;color:var(--pencil)}
+  .tldr strong{color:var(--clay);font-weight:600}
+
+  /* ── Body sections ── */
+  main{padding-bottom:var(--s8)}
+  section{margin-bottom:var(--s7)}
+  section h2{
+    font-size:22px;
+    font-weight:600;
+    color:var(--deep-sage);
+    margin-bottom:var(--s3);
+    letter-spacing:-.01em;
+  }
+  section p{margin-bottom:var(--s3);color:var(--deep-brown)}
+  section p:last-child{margin-bottom:0}
+
+  .none-badge{
+    display:inline-block;
+    font-weight:700;
+    color:var(--clay);
+  }
+
+  ul{list-style:none;margin:var(--s4) 0}
+  li{
+    position:relative;
+    padding-left:var(--s6);
+    margin-bottom:var(--s3);
+    color:var(--deep-brown);
+  }
+  /* hand-drawn check in sage */
+  li::before{
+    content:"";
+    position:absolute;
+    left:2px;top:8px;
+    width:13px;height:7px;
+    border-left:2.5px solid var(--sage);
+    border-bottom:2.5px solid var(--sage);
+    transform:rotate(-45deg);
+  }
+
+  a{color:var(--clay);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}
+  a:hover{color:var(--pencil)}
+  a:focus-visible{outline:2px solid var(--clay);outline-offset:3px;border-radius:2px}
+
+  /* ── Contact block ── */
+  .contact{
+    background:var(--chalk);
+    border:1px solid var(--sage);
+    border-radius:10px;
+    padding:var(--s6);
+    margin-top:var(--s4);
+  }
+  .contact .company{font-weight:600;color:var(--deep-brown);margin-bottom:var(--s2)}
+  .contact .promise{
+    font-family:var(--hand);
+    font-size:20px;
+    color:var(--deep-sage);
+    margin-top:var(--s3);
+  }
+
+  /* ── Footer ── */
+  footer{
+    border-top:1px solid rgba(95,110,82,.4);
+    padding:var(--s7) 0;
+    text-align:center;
+    font-size:14px;
+    color:var(--pencil);
+  }
+  footer a{color:var(--pencil)}
+
+  ::selection{background:var(--pale-sage);color:var(--deep-brown)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <span class="eyebrow">A quick, honest note</span>
+    <h1>Privacy Policy</h1>
+    <div class="dates">
+      <span><strong>Effective:</strong> [ SET AT PUBLISH ]</span>
+      <span><strong>Last updated:</strong> [ SET AT PUBLISH ]</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="tldr">
+    <h2>The short version</h2>
+    <p>ESPO Writing collects <strong>nothing</strong>. No accounts, no sign-ups, no tracking, no analytics, no ads. The app runs entirely on your child's iPad. We never see your child's work, your name, or your payment information.</p>
+    <p>If you only read one section, that's it. The rest is the detail.</p>
+  </div>
+
+  <main>
+
+    <section>
+      <h2>Who this policy is for</h2>
+      <p>This policy covers the ESPO Writing app, made by Accelerated Experiences LLC. ESPO Writing is designed for children, including children under 13, so we built it to comply with the U.S. Children's Online Privacy Protection Act (COPPA). The simplest way to comply with a children's privacy law is to collect no children's data at all — which is exactly what we do.</p>
+    </section>
+
+    <section>
+      <h2>Information we collect from children</h2>
+      <p><span class="none-badge">None.</span> ESPO Writing does not collect, store, or transmit any personal information from children. Specifically:</p>
+      <ul>
+        <li>No name, email, age, photo, or contact information</li>
+        <li>No account or login — the app works the moment it opens</li>
+        <li>No usage analytics, behavioral tracking, or profiling</li>
+        <li>No location data</li>
+        <li>No microphone, camera, or contacts access for data collection</li>
+        <li>No advertising and no advertising identifiers</li>
+      </ul>
+      <p>Your child's writing practice stays on their device. We never receive it.</p>
+    </section>
+
+    <section>
+      <h2>No third-party tracking</h2>
+      <p>ESPO Writing contains no third-party advertising networks, analytics SDKs, or tracking tools. We do not share data with anyone, because we do not collect data to share.</p>
+    </section>
+
+    <section>
+      <h2>Payments are handled entirely by Apple</h2>
+      <p>If you choose a subscription, Apple processes it through the App Store. Payment happens inside Apple's system — <strong>we never see your card number, billing address, or payment details.</strong> You manage, change, or cancel the subscription anytime in your Apple account settings (Settings → your name → Subscriptions), the same place you manage every other Apple subscription. Apple's handling of your purchase is governed by Apple's own privacy policy.</p>
+    </section>
+
+    <section>
+      <h2>Parental control</h2>
+      <p>Because we collect nothing, there is nothing for a parent to request, review, or delete on our end. You stay in full control of the subscription through Apple at all times. If you ever have a question about your child's privacy, you can reach us directly (below) and a real person will answer.</p>
+    </section>
+
+    <section>
+      <h2>Changes to this policy</h2>
+      <p>If we ever change how the app handles data, we will update this page and the effective date above before the change takes effect. If a future version of ESPO Writing ever collects any information, we will say so plainly here and obtain verifiable parental consent first, as COPPA requires.</p>
+    </section>
+
+    <section>
+      <h2>Contact us</h2>
+      <div class="contact">
+        <div class="company">Accelerated Experiences LLC</div>
+        <div>[ MAILING ADDRESS — ADD AT PUBLISH ]</div>
+        <div>Email: <a href="mailto:anthonye@aexperiences.studio">anthonye@aexperiences.studio</a></div>
+        <div class="promise">We read every message and reply personally.</div>
+      </div>
+    </section>
+
+  </main>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    ESPO Writing is an Accelerated Experiences LLC product.
+  </div>
+</footer>
+
+</body>
+</html>
